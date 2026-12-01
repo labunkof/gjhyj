@@ -1,0 +1,57 @@
+from telebot import Telebot
+
+import json
+
+with open('cities.txt', 'r', encoding='utf-8') as f:
+    cities = []
+    for line in f.readlines():
+        cities.append(line.strip().lower())
+
+
+with open('cities.txt', 'r', encoding='utf-8') as f:
+    cities = [word.strip().lower() for word in f.readlines()]
+
+TOKEN = 8914495853:AAGMjIHqHVFohnQhtraYBF5iGT47SCKR6zQ
+bot = TeleBot(TOKEN)
+
+game = False
+used_sities = []
+letter = ''
+points = 0
+leaderboard = {}
+
+def select_letter(text):
+    i = 1
+    while text[-1*i] in ('ы', 'ъ', 'й'):
+        i += 1
+    return text[-1*i]
+
+
+@bot.message_handler(commands=['goroda'])
+def start_game(message):
+    global game
+    global letter
+    game = True
+    city = choice(cities)
+    letter = select_letter(sity)
+    bot.send_message(message.chat.id, text=city)
+
+if game:
+    if message.text.lower() in used_words:
+        print(letter)
+        bot.send_message(message.chat.id, 'Город назывался!')
+        return
+    if message.text.lower()[0] != letter:
+        bot.send_message(message.chat.id, 'Не та буква!')
+        return
+    if message.text.lower() in data:
+        if message.from_user.first_name in leaderboard:
+            leaderboard[message.from_user.first_name] += 1
+        else:
+            leaderboard[message.from_user.first_name] = 1
+@bot.message_handler(commands=['save'])
+def save(message):
+    with open('scores.json', 'w', encoding='utf-8') as f:
+        json.dump(leaderboard, f)
+    bot.send_message(message.chat.id, 'Прогресс сохранен!')
+        
